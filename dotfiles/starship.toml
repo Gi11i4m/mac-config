@@ -1,6 +1,6 @@
 # Pastel powerline segments. The arrow () comes from the terminal font (Fira Code has it);
-# icons are emoji because Omnigent's terminal can't render Nerd Font icons. Each segment ends
-# in its own arrow; .zshrc joins each arrow to the background of the segment after it.
+# icons are Nerd Font symbols (Ghostty has them built in; other terminals need a Nerd Font).
+# Each segment ends in its own arrow; .zshrc joins each arrow to the background of the segment after it.
 # Colours are 256-colour indexes.
 add_newline = false
 command_timeout = 1000
@@ -40,27 +40,27 @@ format = '([$all_status$ahead_behind ]($style))[](fg:183)'
 style = 'bg:183 fg:53 bold'
 
 [java]
-format = '[ ☕ $version ]($style)[](fg:194)'
+format = '[  $version ]($style)[](fg:194)'
 version_format = '${raw}'
 style = 'bg:194 fg:236'
 
 [nodejs]
-format = '[ ⬢ $version ]($style)[](fg:194)'
+format = '[  $version ]($style)[](fg:194)'
 version_format = '${raw}'
 style = 'bg:194 fg:236'
 
 [deno]
-format = '[ 🦕 $version ]($style)[](fg:194)'
+format = '[  $version ]($style)[](fg:194)'
 version_format = '${raw}'
 style = 'bg:194 fg:236'
 
 [bun]
-format = '[ 🥟 $version ]($style)[](fg:194)'
+format = '[  $version ]($style)[](fg:194)'
 version_format = '${raw}'
 style = 'bg:194 fg:236'
 
 [python]
-format = '[ 🐍 $version( $virtualenv) ]($style)[](fg:194)'
+format = '[  $version( $virtualenv) ]($style)[](fg:194)'
 version_format = '${raw}'
 style = 'bg:194 fg:236'
 
