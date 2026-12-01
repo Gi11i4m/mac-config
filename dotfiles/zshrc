@@ -1,5 +1,3 @@
-export EDITOR="idea --wait"
-export TMPDIR=/tmp
 export PATH="$HOME/.local/bin:$PATH"
 typeset -U path  # drop duplicate PATH entries (tmux starts login shells, so .zprofile runs again)
 : ${HOMEBREW_PREFIX:=/opt/homebrew}  # unset in non-login shells, where .zprofile doesn't run
@@ -13,9 +11,6 @@ setopt EXTENDED_HISTORY SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE HIS
 # Options
 setopt AUTO_CD AUTO_PUSHD PUSHD_IGNORE_DUPS PUSHD_SILENT INTERACTIVE_COMMENTS
 
-# IOM
-source /Users/gilliam/Projects/iom/iom-developer/ipdc/shell.sh
-
 # Completion
 fpath=("$HOMEBREW_PREFIX/share/zsh-completions" $fpath)
 [[ -d ~/.zsh/completions ]] && fpath=(~/.zsh/completions $fpath)  # e.g. deno's installer puts _deno.zsh here
@@ -25,11 +20,7 @@ zstyle ':completion:*' menu select
 
 # pnpm
 export PNPM_HOME="$HOME/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME/bin:"*) ;;
-  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
-esac
-# pnpm end
+export PATH="$PNPM_HOME/bin:$PATH"
 
 # Scaleway CLI autocomplete initialization.
 command -v scw >/dev/null && eval "$(scw autocomplete script shell=zsh)"
@@ -41,6 +32,7 @@ export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
 source <(fzf --zsh)          # Ctrl-R history, Ctrl-T files, Alt-C cd
 eval "$(zoxide init zsh)"    # z <partial-dir>, zi for interactive
 eval "$(starship init zsh)"
+
 # Each segment ends in an arrow on the terminal background, because Starship can't know which
 # optional segment comes next. Give each arrow the background of the segment that follows it.
 _starship_join_arrows() {
@@ -60,15 +52,13 @@ alias ll='eza -l --git --group-directories-first'
 alias la='eza -la --git --group-directories-first'
 alias lt='eza --tree --level=2 --git-ignore'
 
-# Workaround for anthropics/claude-code#96482 (messages wrapped as <pasted_content>)
-alias claude='DISABLE_GROWTHBOOK=1 claude'
-
 # Machine-specific settings, not kept in this repo
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
 # Plugins (syntax highlighting must be last)
 source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+
 # Cyan instead of green for valid commands
 for style in arg0 command builtin alias suffix-alias global-alias function hashed-command autodirectory; do
   ZSH_HIGHLIGHT_STYLES[$style]='fg=cyan'
